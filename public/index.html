@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GlamouraVisuals | Curated Lifestyle Lookbook</title>
-  <meta name="description" content="GlamouraVisuals is a curated lookbook of Amazon best sellers, picked to work together as complete looks, with links to each item on Amazon." />
+  <meta name="description" content="GlamouraVisuals is a curated lookbook of budget-friendly Amazon best sellers, picked to work together as complete looks, with links to each item on Amazon." />
   <meta name="google-site-verification" content="fuqvPR9pxs0kihM69Obs0RJ7dBdLdQWsJLYL0a71Pts" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="GlamouraVisuals" />
   <meta property="og:title" content="GlamouraVisuals | Curated Lifestyle Lookbook" />
-  <meta property="og:description" content="Complete looks built from Amazon best sellers, grouped by mood. Shop each piece on Amazon." />
+  <meta property="og:description" content="Complete looks built from budget-friendly Amazon best sellers, grouped by mood. Shop each piece on Amazon." />
   <meta property="og:image" content="https://glamouravisuals.pages.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#09090b" />
@@ -684,9 +684,9 @@
         Curated <span class="font-extrabold">Style</span>,<br class="hidden sm:block" /> Gathered For You
       </h1>
       <p class="t-muted mt-8 max-w-2xl mx-auto text-sm sm:text-[15px] font-light leading-8 tracking-[0.12em]">
-        GlamouraVisuals is a visual lookbook of Amazon best sellers, picked to work well together. Photos set the mood, and each button takes you to the item on Amazon, where you can check the exact product, colors, sizes and price before you buy.
+        GlamouraVisuals is a visual lookbook of budget-friendly Amazon best sellers, picked to work well together. Photos set the mood, and each button takes you to the item on Amazon, where you can check the exact product, colors, sizes and price before you buy.
       </p>
-      <p class="mt-7"><span class="bs-pill">&#9733; Every piece is an Amazon Best Seller pick</span></p>
+      <p class="mt-7"><span class="bs-pill">&#9733; Budget-friendly picks, every piece an Amazon Best Seller</span></p>
       <p class="mt-6">
         <button type="button" id="quiz-cta" class="btn-accent rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] px-6 py-3 shadow-lg">Find your vibe in 30 seconds</button>
       </p>
@@ -3445,6 +3445,7 @@
       function U(id) { return 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=1200&q=85'; }
       function X(id) { return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=1200'; }
       function A(code) { return 'https://link.amazon/' + code; }
+      function M(n) { return 'images/looks/look-' + n + '.jpg'; }
 
       /* ---------- PRODUCTS (same links and photos as the cards) ---------- */
       var P = {
@@ -3547,7 +3548,38 @@
         bodycon: { n: "ANRABESS Ribbed Bodycon Maxi Dress", l: A('B09G2toiU'), i: X('21967688') },
         gracekarin: { n: "GRACE KARIN Floral Midi Dress with Pockets", l: A('B00OWRaGx'), i: X('4352249') },
         pleated: { n: "Long Sleeve Pleated Maxi Dress with Pockets", l: A('B08DGVvVC'), i: U('photo-1608078800418-b2cc01444445') },
-        prettygarden: { n: "PRETTYGARDEN Sleeveless A-Line Mini Dress", l: A('B07bG6CVm'), i: X('31084870') }
+        prettygarden: { n: "PRETTYGARDEN Sleeveless A-Line Mini Dress", l: A('B07bG6CVm'), i: X('31084870') },
+        xmasdress: { n: 'Ever-Pretty Velvet Midi Dress, Green', l: A('B03v9blYU'), i: M(36), ai: true, cx: 0.5, cy: 0.52, zoom: 1.5 },
+        xtights: { n: 'leg elegant Sheer Tights, 3 Pairs', l: A('B06ukqIv6'), i: M(36), ai: true, cx: 0.5, cy: 0.8, zoom: 2.6 },
+        xbooties: { n: 'Chunky Block-Heel Ankle Booties', l: A('B0aXu6zhC'), i: M(36), ai: true, cx: 0.5, cy: 0.87, zoom: 2.4 },
+        xpearls: { n: 'Pearl Drop Huggie Earrings', l: A('B00YO57Gs'), i: M(36), ai: true, cx: 0.54, cy: 0.23, zoom: 3 },
+        xsatinbag: { n: 'Satin Evening Clutch with Chain', l: A('B0hNVfBvL'), i: M(36), ai: true, cx: 0.59, cy: 0.67, zoom: 3 },
+        xvjacket: { n: 'M.Infisavo Velvet Cropped Jacket', l: A('B0afieT3G'), i: M(37), ai: true, cx: 0.5, cy: 0.34, zoom: 2 },
+        xcami: { n: 'Zeagoo Silk Satin Cami Top', l: A('B08UvamQA'), i: M(37), ai: true, cx: 0.5, cy: 0.34, zoom: 3.2 },
+        xwidepants: { n: 'LILLUSORY Wide-Leg Work Pants', l: A('B003kpODh'), i: M(37), ai: true, cx: 0.5, cy: 0.63, zoom: 1.8 },
+        xlayernecklace: { n: 'Layered Gold Necklace Set', l: A('B09Ds0z3y'), i: M(37), ai: true, cx: 0.5, cy: 0.29, zoom: 3.5 },
+        xkitten: { n: 'Rilista Slingback Kitten Heels', l: A('B04t9PXCa'), i: M(37), ai: true, cx: 0.42, cy: 0.84, zoom: 2.8 },
+        xglitter: { n: 'Glitter Bodycon Mini Dress, Long Sleeve', l: A('B0gOZFq1K'), i: M(38), ai: true, cx: 0.5, cy: 0.45, zoom: 1.6 },
+        xdrop: { n: 'Rhinestone Dangle Drop Earrings', l: A('B0gp6p1sw'), i: M(38), ai: true, cx: 0.51, cy: 0.18, zoom: 3 },
+        xrhclutch: { n: 'Rhinestone Evening Clutch', l: A('B0dsqVUsQ'), i: M(38), ai: true, cx: 0.59, cy: 0.51, zoom: 3.2 },
+        xankle: { n: 'Ankis Ankle-Strap Chunky Heels', l: A('B0gMBpJFn'), i: M(38), ai: true, cx: 0.57, cy: 0.88, zoom: 2.6 },
+        xbobby: { n: 'Rhinestone Bobby Pins, 12 Pieces', l: A('B09SPXRep'), i: M(38), ai: true, cx: 0.5, cy: 0.11, zoom: 3.2 },
+        xlounge: { n: 'Cozy Matching Lounge Set', l: A('B03wsrkQZ'), i: M(39), ai: true, cx: 0.6, cy: 0.56, zoom: 1.8 },
+        xcardi: { n: 'Saodimallsu Chunky Oversized Cardigan', l: A('B0gxZkpPD'), i: M(39), ai: true, cx: 0.5, cy: 0.4, zoom: 2.2 },
+        xsocks: { n: 'Fluffy Plush Slipper Socks', l: A('B00VbBH7x'), i: M(39), ai: true, cx: 0.58, cy: 0.88, zoom: 3 },
+        xthrow: { n: 'Bedsure GentleSoft White Throw Blanket', l: A('B0cLnyqJd'), i: M(39), ai: true, cx: 0.19, cy: 0.72, zoom: 2.4 },
+        xmugs: { n: 'AmorArc Ceramic Coffee Mug Set', l: A('B08ZqQPIi'), i: M(39), ai: true, cx: 0.55, cy: 0.46, zoom: 3.5 },
+        xturtle: { n: 'Trendy Queen Thermal Turtleneck Top', l: A('B0fp2aca9'), i: M(40), ai: true, cx: 0.49, cy: 0.38, zoom: 2.8 },
+        xlskirt: { n: 'Faux Leather Midi Skirt', l: A('B01LlnaYg'), i: M(40), ai: true, cx: 0.46, cy: 0.6, zoom: 2.4 },
+        xkneeboots: { n: 'Pointed-Toe Knee High Boots', l: A('B0cLV4yqM'), i: M(40), ai: true, cx: 0.47, cy: 0.87, zoom: 2.4 },
+        xcoat: { n: 'Long Wool-Blend Coat', l: A('B03isFXMZ'), i: M(40), ai: true, cx: 0.45, cy: 0.48, zoom: 1.7 },
+        xshoulder: { n: 'KKXIU Shoulder Bag', l: A('B0fM0Yg3H'), i: M(40), ai: true, cx: 0.6, cy: 0.52, zoom: 3.4 },
+        xrobe: { n: 'PAVILIA Plush Sherpa Robe', l: A('B06JbfxcD'), i: M(41), ai: true, cx: 0.5, cy: 0.52, zoom: 1.5 },
+        xslippers: { n: 'EverFoams Fuzzy Memory Foam Slippers', l: A('B0e14AWHd'), i: M(41), ai: true, cx: 0.49, cy: 0.92, zoom: 2.4 },
+        xbeanie: { n: 'Winter Beanie, Scarf and Gloves Set', l: A('B0a6eTOkH'), i: M(41), ai: true, cx: 0.5, cy: 0.26, zoom: 2.2 },
+        xcandles: { n: 'Scented Soy Candle Gift Set', l: A('B08R3Iens'), i: M(41), ai: true, cx: 0.91, cy: 0.53, zoom: 3.5 },
+        xtgloves: { n: 'Touchscreen Knit Winter Gloves, 2 Pairs', l: A('B0dCnDSvz'), i: M(41), ai: true, cx: 0.45, cy: 0.41, zoom: 3 },
+        xcover: { n: 'Holiday & Party', l: A('B03v9blYU'), i: M(36), cx: .5, cy: .5 }
       };
 
       /* ---------- VIBES & LOOKS (edit this list to add or change looks) ---------- */
@@ -3608,6 +3640,15 @@
             { name: 'Kitchen Basics', items: [['pots', 'The Cookware'], ['toaster', 'The Toaster'], ['spongeholder', 'The Caddy']] },
             { name: 'Smart & Simple', items: [['ouraring', 'The Ring'], ['charger', 'The Charger'], ['rotorg', 'The Organizer']] }
           ] }
+        ,{ id: 'holiday', name: 'Holiday & Party', tag: 'Velvet, sparkle and cozy nights for the festive season', cover: 'xcover',
+          looks: [
+            { name: 'Christmas Dinner', who: 'Her', items: [['xmasdress', 'The Dress'], ['xtights', 'The Tights'], ['xbooties', 'The Booties'], ['xpearls', 'The Earrings'], ['xsatinbag', 'The Clutch']] },
+            { name: 'Holiday Office Party', who: 'Her', items: [['xvjacket', 'The Jacket'], ['xcami', 'The Top'], ['xwidepants', 'The Pants'], ['xlayernecklace', 'The Necklace'], ['xkitten', 'The Heels']] },
+            { name: 'New Year\u2019s Eve Sparkle', who: 'Her', items: [['xglitter', 'The Dress'], ['xdrop', 'The Earrings'], ['xrhclutch', 'The Clutch'], ['xankle', 'The Heels'], ['xbobby', 'The Clips']] },
+            { name: 'Cozy Winter Night In', who: 'Her', items: [['xlounge', 'The Set'], ['xcardi', 'The Layer'], ['xsocks', 'The Socks'], ['xthrow', 'The Throw'], ['xmugs', 'The Mugs']] },
+            { name: 'Winter Date Night', who: 'Her', items: [['xturtle', 'The Top'], ['xlskirt', 'The Skirt'], ['xkneeboots', 'The Boots'], ['xcoat', 'The Coat'], ['xshoulder', 'The Bag']] },
+            { name: 'Gift-Ready Cozy Set', who: 'Her', items: [['xrobe', 'The Robe'], ['xslippers', 'The Slippers'], ['xbeanie', 'The Winter Set'], ['xcandles', 'The Candles'], ['xtgloves', 'The Gloves']] }
+          ] }
       ];
 
       /* ---------- HELPERS ---------- */
@@ -3625,10 +3666,16 @@
         i.alt = alt;
         i.src = p.i;
         if (p.pos) { i.style.objectPosition = p.pos; }
+        if (p.zoom) {
+          var z = p.zoom, h = 0.5 / z;
+          var cx = Math.min(Math.max(p.cx, h), 1 - h), cy = Math.min(Math.max(p.cy, h), 1 - h);
+          i.style.transformOrigin = (cx * 100) + '% ' + (cy * 100) + '%';
+          i.style.transform = 'translate(' + ((0.5 - cx) * 100) + '%, ' + ((0.5 - cy) * 100) + '%) scale(' + z + ')';
+        }
         i.addEventListener('error', function () { i.style.visibility = 'hidden'; });
         return i;
       }
-      /* every look gets a number (01-35, in the order of the list above) = its model image file name */
+      /* every look gets a number (01-41, in the order of the list above) = its model image file name */
       var LOOK_TOTAL = 0;
       VIBES.forEach(function (v) { v.looks.forEach(function (l) { l.n = ++LOOK_TOTAL; l.vibe = v; }); });
       function lookFile(l) { return 'images/looks/look-' + (l.n < 10 ? '0' : '') + l.n + '.jpg'; }
@@ -3720,8 +3767,8 @@
           ['Warm browns, rust and forest green', { cozy: 2, everyday: 1 }]] },
         { q: 'Pick a mood.', opts: [
           ['Grey drizzle and a good playlist', { romantic: 2, cozy: 1 }],
-          ['Cold, crisp air and a warm scarf', { cozy: 2, urban: 1 }],
-          ['City lights after dark', { y2k: 2, urban: 1 }],
+          ['Cold, crisp air and a warm scarf', { cozy: 2, urban: 1, holiday: 1 }],
+          ['City lights after dark', { y2k: 2, urban: 1, holiday: 1 }],
           ['Sun on my face, nowhere to be', { jetset: 2, clean: 1 }]] },
         { q: 'What are you shopping for today?', opts: [
           ['Mostly clothes', { urban: 1, clean: 1, y2k: 1 }],
@@ -3926,7 +3973,7 @@
         return b;
       }
       function renderFolders() {
-        VIBES.forEach(function (v) {
+        VIBES.slice().sort(function (a, b) { return (b.id === 'holiday') - (a.id === 'holiday'); }).forEach(function (v) {
           var b = el('button', 'folder');
           b.type = 'button';
           b.setAttribute('aria-label', 'Open ' + v.name + ' looks');
@@ -4064,8 +4111,8 @@
             var art = el('article', 'look-card');
             var card = el('div', 'glam-card');
             var media = el('div', 'media');
-            media.appendChild(photo(p, 'piece-img', 'Mood image for ' + p.n));
-            media.appendChild(el('span', 'mood-tag', 'Mood image'));
+            media.appendChild(photo(p, 'piece-img', (p.ai ? 'AI styling preview of ' : 'Mood image for ') + p.n));
+            media.appendChild(el('span', 'mood-tag', p.ai ? AI_TAG : 'Mood image'));
             media.appendChild(el('span', 'bs-tag', '\u2605 Best Seller'));
             card.appendChild(media);
 
