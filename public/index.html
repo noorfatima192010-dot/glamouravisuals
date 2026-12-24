@@ -4340,9 +4340,33 @@
       }
 
       /* ---------- TAP-A-DOT POSITIONS ----------
-         Looks with measured crop data (cx, cy) use it. Other wearable looks get an estimated spot by piece type;
-         PIN_FIX can hold exact [x, y] overrides per look number and piece key later. */
+         Only looks listed in PIN_FIX get dots. Each value is [x, y] as a fraction of the 4:5 photo frame,
+         placed by hand on the real photo; null = piece not visible in the photo (no dot, still listed).
+         To add dots for a new look: add its number here with one entry per piece key. */
       var PIN_FIX = {
+        1: { bell: [.47, .4], lace: [.49, .55], rain: [.33, .44], headscarf: [.57, .2], pendant: [.5, .29] },
+        2: { fitted: [.45, .34], wide: [.5, .7], belts: [.5, .43], headscarf: [.58, .25], golf: [.47, .91] },
+        3: { gracekarin: [.55, .58], pendant: [.46, .24], pavoiband: [.36, .5], clips: [.31, .13] },
+        4: { oneshoulder: [.5, .4], goldstuds: [.51, .15], tennis: [.36, .56], ringstack12: [.61, .53] },
+        5: { hoodie: [.5, .34], cargos: [.5, .66], oxfords: [.47, .9], snapback: [.49, .14] },
+        6: { bomber: [.36, .3], tee: [.5, .46], relaxed: [.5, .7], combat: [.45, .92], cap: [.5, .1] },
+        7: { leather: [.3, .36], fitted: [.52, .28], wide: [.45, .7], belts: [.52, .42], tennis: [.66, .45] },
+        8: { leather: [.3, .36], corset: [.5, .29], wide: [.5, .7], belts: [.5, .4], ringstack12: [.67, .46] },
+        9: { cardigan: [.3, .32], fitted: [.5, .36], wide: [.5, .68], tassel: [.6, .27], infinity: [.35, .52] },
+        10: { crewneck: [.5, .36], cordpants: [.5, .66], watchcap: [.51, .1], crewsocks: [.5, .93] },
+        11: { cordpull: [.5, .42], wide: [.5, .68], winter: [.5, .12], golf: [.5, .92] },
+        12: { bodycon: [.53, .68], cardigan: [.31, .37], tassel: [.57, .3], infinity: [.4, .54] },
+        13: { anorak: [.32, .32], fitted: [.5, .27], wide: [.5, .7], belts: [.52, .41], goldstuds: [.56, .17] },
+        14: { linen: [.5, .28], relaxed: [.5, .65], oxfords: [.52, .91], stretch: [.5, .44] },
+        16: { tennisskirt: [.5, .55], fitted: [.5, .3], golf: [.5, .9], cap: [.5, .09] },
+        17: { fitted: [.5, .3], lowrise: [.5, .55], belts: [.52, .42], headscarf: [.48, .08], stack: [.35, .5] },
+        18: { leather: [.3, .4], bell: [.52, .27], lace: [.5, .55], belts: [.5, .43], studs6: [.56, .14] },
+        19: { corset: [.5, .3], lowrise: [.5, .55], belts: [.5, .43], ringstack12: [.65, .52], clips: [.56, .12] },
+        20: { prettygarden: [.5, .45], studs6: [.57, .21], stack: [.35, .5], headscarf: [.5, .09] },
+        21: { lounge: [.5, .42], tbpack: [.7, .37], luggage: [.35, .7], charger: null },
+        22: { fitted: [.5, .3], wide: [.47, .7], tote: [.66, .38], lotion: null, eyepatch: null },
+        23: { hoodie: [.5, .33], cargos: [.52, .66], duffel: [.7, .46], luggage: [.33, .74], charger: null },
+        24: { tote: [.66, .52], headscarf: [.45, .1], lotion: null, clips: [.6, .14] },
         36: { xmasdress: [.5, .52], xtights: [.5, .77], xbooties: [.46, .86], xpearls: [.52, .22], xsatinbag: [.59, .6] },
         37: { xvjacket: [.38, .45], xcami: [.56, .36], xwidepants: [.5, .68], xlayernecklace: [.47, .28], xkitten: [.32, .87] },
         38: { xglitter: [.5, .43], xdrop: [.56, .18], xrhclutch: [.5, .57], xankle: [.5, .84], xbobby: [.5, .1] },
@@ -4350,52 +4374,10 @@
         40: { xturtle: [.5, .35], xlskirt: [.5, .64], xkneeboots: [.52, .87], xcoat: [.3, .56], xshoulder: [.62, .5] },
         41: { xrobe: [.5, .58], xslippers: [.5, .9], xbeanie: [.52, .1], xcandles: [.88, .5], xtgloves: [.62, .4] }
       };
-      var PIN_OFF = [];
-      var ROLE_SPOTS = [
-        [/earring|\bstud|hoop|huggie/, .57, .2],
-        [/necklace|choker|pendant/, .5, .29],
-        [/beanie|\bhat\b|\bcap\b|headband|scrunchie|bobby|barrette|hair clip|claw clip|sunglass|glasses/, .5, .09],
-        [/scarf/, .5, .31],
-        [/coat|jacket|blazer|cardigan|robe|\bvest\b|puffer|trench|parka|shacket/, .3, .43],
-        [/dress|jumpsuit|romper|lounge/, .5, .5],
-        [/\btops?\b|\btee\b|shirt|blouse|sweater|hoodie|cami|turtleneck|bodysuit|\btank\b|\bknit\b/, .57, .37],
-        [/skirt|\bshorts?\b/, .5, .6],
-        [/pant|jean|trouser|cargo|legging|denim|jogger|slacks/, .5, .7],
-        [/tights|\bsocks?\b|stocking/, .5, .79],
-        [/boot|heel|\bshoes?\b|sneaker|loafer|oxford|slipper|sandal|\bflats?\b|\bmules?\b|trainer|\bpumps?\b/, .46, .9],
-        [/\bbag\b|clutch|tote|purse|backpack|crossbody|handbag/, .75, .6],
-        [/\bbelt\b/, .5, .53],
-        [/watch|bracelet|\brings?\b|bangle/, .27, .57],
-        [/glove/, .25, .56]
-      ];
       function pinSpots(look) {
-        if (PIN_OFF.indexOf(look.n) > -1 || look.vibe.id === 'everyday') { return null; }
-        var fix = PIN_FIX[look.n] || {};
-        var out = [], matched = 0, free = 0;
-        look.items.forEach(function (it) {
-          var p = P[it[0]], spot = null;
-          if (fix[it[0]]) { spot = fix[it[0]].slice(); matched++; }
-          else if (typeof p.cx === 'number') { spot = [p.cx, p.cy]; matched++; }
-          else {
-            var hay = (it[1] + ' ' + p.n).toLowerCase();
-            for (var k = 0; k < ROLE_SPOTS.length; k++) {
-              if (ROLE_SPOTS[k][0].test(hay)) { spot = [ROLE_SPOTS[k][1], ROLE_SPOTS[k][2]]; matched++; break; }
-            }
-          }
-          if (!spot) { spot = [.84, .3 + .13 * free]; free++; }
-          out.push(spot);
-        });
-        if (matched < Math.ceil(look.items.length * 0.6)) { return null; }
-        /* nudge overlapping dots apart */
-        for (var i = 1; i < out.length; i++) {
-          var tries = 0;
-          while (tries < 6 && out.slice(0, i).some(function (q) { return Math.abs(q[0] - out[i][0]) < .11 && Math.abs(q[1] - out[i][1]) < .075; })) {
-            out[i][0] = Math.min(.9, Math.max(.1, out[i][0] + (out[i][0] < .5 ? -.12 : .12)));
-            out[i][1] = Math.min(.94, Math.max(.06, out[i][1] + .05));
-            tries++;
-          }
-        }
-        return out;
+        var fix = PIN_FIX[look.n];
+        if (!fix) { return null; }
+        return look.items.map(function (it) { var f = fix[it[0]]; return f ? f.slice() : null; });
       }
 
       function openLook(n, keepScroll) {
@@ -4469,14 +4451,14 @@
         var rows = [], dots = [];
         function activate(i, fromDot) {
           rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
-          dots.forEach(function (d, k) { d.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+          dots.forEach(function (d, k) { if (d) { d.setAttribute('aria-pressed', k === i ? 'true' : 'false'); } });
           var it = look.items[i], p = P[it[0]];
           pickText.textContent = '';
           var l1 = el('span', '', ''); l1.appendChild(el('b', '', (i + 1) + ' \u00b7 ' + it[1]));
           pickText.appendChild(l1);
           pickText.appendChild(el('span', '', p.n));
           pickA.href = p.l;
-          if (dots.length) { pick.classList.add('is-on'); }
+          if (dots.some(Boolean)) { pick.classList.add('is-on'); }
           if (!fromDot) { return; }
           if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
             rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -4510,6 +4492,7 @@
           var spots = pinSpots(look);
           if (!spots) { return; }
           spots.forEach(function (sp, i) {
+            if (!sp) { dots.push(null); return; }
             var d = el('button', 'hs ' + (sp[0] > 0.55 ? 'on-left' : 'on-right'));
             d.type = 'button';
             d.style.left = (sp[0] * 100) + '%';
