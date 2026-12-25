@@ -751,11 +751,53 @@
     .cw-hint { text-align: center; margin-top: .9rem; padding: 0 1.5rem; font-size: 11px; letter-spacing: .14em; color: var(--faint); }
     @media (prefers-reduced-motion: reduce) { .cw-card, .cw-word { transition: none; } }
 
+    /* ============ TRENDING NOW STRIP ============ */
+    .tn { margin-top: 2.4rem; }
+    .tn .eyebrow { margin-bottom: .9rem; }
+    .tn-row { display: flex; gap: .6rem; overflow-x: auto; padding: .3rem 1rem .6rem; justify-content: safe center; }
+    .tn-chip {
+      flex: none; display: inline-flex; align-items: center; gap: .6rem; padding: .35rem 1.05rem .35rem .35rem;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .02em; cursor: pointer; white-space: nowrap;
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color .2s ease, transform .2s ease;
+    }
+    .tn-chip:hover { border-color: var(--text); transform: translateY(-2px); }
+    .tn-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tn-img { width: 2.4rem; height: 2.4rem; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+
+    /* ============ PIECE RAIL ============ */
+    .piece-rail { grid-column: 1 / -1; width: 100%; max-width: 46rem; }
+    .pr-head { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--faint); margin-bottom: .5rem; }
+    .pr-track { display: flex; gap: .9rem; overflow-x: auto; padding: .6rem 1rem 1rem; justify-content: safe center; scroll-snap-type: x proximity; }
+    .pr-item {
+      flex: 0 0 6.6rem; scroll-snap-align: center; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+      font-family: inherit; color: var(--text); text-align: center;
+    }
+    .pr-thumb {
+      position: relative; display: block; width: 6.6rem; height: 6.6rem; overflow: hidden; border-radius: 1.5rem;
+      background-color: var(--surface-2); background-repeat: no-repeat; border: 2px solid transparent;
+      box-shadow: var(--shadow); transition: transform .3s ease, border-color .3s ease;
+    }
+    .pr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pr-item:hover .pr-thumb { transform: translateY(-3px); }
+    .pr-item.is-active .pr-thumb { border-color: var(--rose); transform: translateY(-5px); }
+    .pr-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1.5rem; }
+    .pr-n {
+      position: absolute; left: .45rem; top: .45rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center;
+      font-size: 10px; font-weight: 800; background: var(--accent); color: var(--accent-ink);
+    }
+    .pr-role { display: block; margin-top: .65rem; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.2rem; line-height: 1.05; }
+    .pr-name { display: block; margin-top: .2rem; font-size: 10.5px; line-height: 1.3; color: var(--faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @media (max-width: 899px) {
+      .ls-media { order: 1; } .piece-rail { order: 2; } .look-panel { order: 3; }
+    }
+
+
     /* ============ LOOK PAGE: TAP-A-DOT STAGE + "IN THIS LOOK" PANEL ============ */
-    .look-stage { display: grid; gap: 1.6rem; justify-items: center; margin-bottom: 1rem; }
+    .look-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; justify-items: center; margin-bottom: 1rem; }
+    .look-stage > * { min-width: 0; box-sizing: border-box; }
     @media (min-width: 900px) {
       .look-stage { grid-template-columns: minmax(0, 26rem) minmax(0, 25rem); justify-content: center; align-items: start; gap: 3rem; }
-      .look-panel { position: sticky; top: 6.5rem; }
     }
     .ls-media { width: 100%; max-width: 26rem; }
     .look-stage .look-hero-wrap { position: relative; width: 100%; max-width: 26rem; margin: 0 auto; padding: 0; border: 0; background: none; border-radius: 1.8rem; box-shadow: var(--shadow); }
@@ -866,6 +908,10 @@
         <a href="#catwalk" class="btn-accent rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] px-6 py-3 shadow-lg">See the catwalk</a>
         <button type="button" id="quiz-cta" class="btn-ghost rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] px-6 py-3">Find your vibe in 30 seconds</button>
       </p>
+      <div class="tn" id="tn" aria-label="Trending now">
+        <p class="eyebrow" id="tn-eyebrow">Trending now</p>
+        <div class="tn-row no-scrollbar" id="tn-row"></div>
+      </div>
     </section>
 
     <!-- CATWALK: featured looks, one at a time -->
@@ -4448,9 +4494,10 @@
         lph.appendChild(el('h3', '', 'In this look'));
         lph.appendChild(el('span', '', plural(look.items.length, 'piece')));
         panel.appendChild(lph);
-        var rows = [], dots = [];
+        var rows = [], dots = [], rail = [];
         function activate(i, fromDot) {
           rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
+          rail.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
           dots.forEach(function (d, k) { if (d) { d.setAttribute('aria-pressed', k === i ? 'true' : 'false'); } });
           var it = look.items[i], p = P[it[0]];
           pickText.textContent = '';
@@ -4484,6 +4531,28 @@
         });
         panel.appendChild(el('p', 'lp-note', 'Amazon best sellers, budget-friendly. As an Amazon Associate we earn from qualifying purchases.'));
         stage.appendChild(panel);
+
+        /* piece rail: one thumbnail per piece, cropped from the model photo where we know the spot */
+        var railBox = el('div', 'piece-rail');
+        railBox.appendChild(el('p', 'pr-head', 'Piece by piece'));
+        var railTrack = el('div', 'pr-track no-scrollbar');
+        look.items.forEach(function (it, i) {
+          var p = P[it[0]];
+          var b = el('button', 'pr-item');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Show piece ' + (i + 1) + ': ' + it[1] + ', ' + p.n);
+          var th = el('span', 'pr-thumb');
+          th.appendChild(photo(p, '', p.n));
+          th.appendChild(el('span', 'pr-n', String(i + 1)));
+          b.appendChild(th);
+          b.appendChild(el('span', 'pr-role', it[1].replace(/^The /, '')));
+          b.appendChild(el('span', 'pr-name', p.n));
+          b.addEventListener('click', function () { activate(i, false); });
+          railTrack.appendChild(b);
+          rail.push(b);
+        });
+        railBox.appendChild(railTrack);
+        stage.appendChild(railBox);
         detail.appendChild(stage);
 
         hero.addEventListener('load', function () {
@@ -4491,6 +4560,18 @@
           if (dots.length) { return; }
           var spots = pinSpots(look);
           if (!spots) { return; }
+          spots.forEach(function (sp, i) {
+            if (!sp) { return; }
+            var th = rail[i] && rail[i].querySelector('.pr-thumb');
+            if (th) {
+              var Z = 3.2, px = Math.min(100, Math.max(0, (Z * sp[0] - .5) / (Z - 1) * 100)), py = Math.min(100, Math.max(0, (Z * 1.25 * sp[1] - .5) / (Z * 1.25 - 1) * 100));
+              var im = th.querySelector('img');
+              if (im) { im.remove(); }
+              th.style.backgroundImage = 'url("' + lookFile(look) + '")';
+              th.style.backgroundSize = (Z * 100) + '% auto';
+              th.style.backgroundPosition = px + '% ' + py + '%';
+            }
+          });
           spots.forEach(function (sp, i) {
             if (!sp) { dots.push(null); return; }
             var d = el('button', 'hs ' + (sp[0] > 0.55 ? 'on-left' : 'on-right'));
@@ -4690,6 +4771,58 @@
       }
       window.addEventListener('hashchange', fromHash);
 
+      /* ---------- SEASONS: what the home page leads with ----------
+         from / to are month-day (inclusive, local clock). Edit this list as the calendar moves.
+         chips: [look name, optional label]; lead: look names the catwalk starts with. */
+      var SEASONS = [
+        { from: '12-01', to: '01-04', label: 'Holiday & New Year',
+          chips: [['New Year\u2019s Eve Sparkle'], ['Christmas Dinner'], ['Cozy Winter Night In'], ['Winter Date Night']],
+          lead: ['New Year\u2019s Eve Sparkle', 'Christmas Dinner', 'Holiday Office Party', 'Winter Date Night', 'Cozy Winter Night In', 'Gift-Ready Cozy Set'] },
+        { from: '01-05', to: '02-14', label: 'Valentine\u2019s season',
+          chips: [['Winter Date Night', 'Valentine\u2019s date night'], ['Formal Evening', 'Dinner for two'], ['Night Out', 'Galentine\u2019s night out'], ['Rainy Day Date']],
+          lead: ['Winter Date Night', 'Formal Evening', 'Night Out', 'Rainy Day Date', 'Golden Hour', 'Wedding Guest'] },
+        { from: '02-15', to: '03-31', label: 'Spring trips & brunch',
+          chips: [['Beach Break'], ['Weekend Away'], ['Court Classic'], ['Golden Hour']],
+          lead: ['Beach Break', 'Weekend Away', 'Court Classic', 'Golden Hour', 'Airport Ready', 'Wedding Guest'] }
+      ];
+      var SEASON_DEFAULT = { label: 'Easy everyday looks',
+        chips: [['Golden Hour'], ['Court Classic'], ['Beach Break'], ['Night Out']],
+        lead: ['Golden Hour', 'Court Classic', 'Beach Break', 'Night Out'] };
+      function lookByName(name) {
+        var hit = null;
+        VIBES.forEach(function (v) { v.looks.forEach(function (l) { if (!hit && l.name === name) { hit = l; } }); });
+        return hit;
+      }
+      var SEASON = (function () {
+        var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+        var found = SEASON_DEFAULT;
+        SEASONS.forEach(function (x) {
+          var inside = x.from <= x.to ? (md >= x.from && md <= x.to) : (md >= x.from || md <= x.to);
+          if (inside) { found = x; }
+        });
+        return found;
+      })();
+
+      /* ---------- TRENDING NOW STRIP ---------- */
+      (function () {
+        var row = $('tn-row'), eb = $('tn-eyebrow');
+        if (!row) { return; }
+        var n = 0;
+        SEASON.chips.forEach(function (c) {
+          var l = lookByName(c[0]);
+          if (!l) { return; }
+          var b = el('button', 'tn-chip');
+          b.type = 'button';
+          b.appendChild(modelImage(l, 'tn-img', function () {}));
+          b.appendChild(document.createTextNode(c[1] || l.name));
+          b.addEventListener('click', function () { enterLook(l.n); });
+          row.appendChild(b);
+          n++;
+        });
+        if (!n) { $('tn').style.display = 'none'; return; }
+        eb.textContent = 'Trending now \u00b7 ' + SEASON.label;
+      })();
+
       /* ---------- CATWALK ---------- */
       var cwTrack = $('cw-track'), cwWord = $('cw-word'), cwDots = $('cw-dots'), cwEyebrow = $('cw-eyebrow');
       var CW_FIRST = ['holiday'];
@@ -4698,8 +4831,8 @@
       var cwReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       (function () {
         var list = [];
-        VIBES.forEach(function (v) { if (CW_FIRST.indexOf(v.id) > -1) { v.looks.forEach(function (l) { list.push(l); }); } });
-        VIBES.forEach(function (v) { if (CW_FIRST.indexOf(v.id) === -1 && v.id !== 'everyday') { list.push(v.looks[0]); } });
+        SEASON.lead.forEach(function (nm) { var l = lookByName(nm); if (l && list.indexOf(l) < 0) { list.push(l); } });
+        VIBES.forEach(function (v) { if (v.id !== 'everyday') { var l0 = v.looks[0]; if (list.indexOf(l0) < 0) { list.push(l0); } } });
         list.forEach(function (l) {
           var b = el('button', 'cw-card');
           b.type = 'button';
@@ -4719,7 +4852,7 @@
           cwTrack.appendChild(b);
           cwItems.push({ el: b, look: l });
         });
-        if (cwEyebrow) { cwEyebrow.textContent = 'Now on the catwalk \u00b7 ' + (VIBES.filter(function (v) { return v.id === CW_FIRST[0]; })[0] || VIBES[0]).name; }
+        if (cwEyebrow) { cwEyebrow.textContent = 'Now on the catwalk \u00b7 ' + SEASON.label; }
       })();
       function cwVisible() { return cwItems.filter(function (c) { return !c.el.classList.contains('is-gone'); }); }
       function cwUpdate() {
