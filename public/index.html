@@ -751,6 +751,61 @@
     .cw-hint { text-align: center; margin-top: .9rem; padding: 0 1.5rem; font-size: 11px; letter-spacing: .14em; color: var(--faint); }
     @media (prefers-reduced-motion: reduce) { .cw-card, .cw-word { transition: none; } }
 
+    /* ============ THE RAIL + SHELVES ============ */
+    html { --rod-a: #e4d8cf; --rod-b: #9a8b83; --shelf-a: #ecdfd3; --shelf-b: #cdb9a8; }
+    html:not([data-vibe]), html[data-vibe="gold"] { --rod-a: #6d625b; --rod-b: #2c2622; --shelf-a: #4a403a; --shelf-b: #231e1b; }
+    html[data-vibe="studio"] { --rod-a: #dcdcd6; --rod-b: #8b8b92; --shelf-a: #e8e7e1; --shelf-b: #c4c3bd; }
+    .rl { position: relative; padding: 2.5rem 0 1rem; }
+    .rl-head { text-align: center; padding: 0 1.5rem; }
+    .rl-head .eyebrow { margin-bottom: .8rem; }
+    .rl-sub { margin: 1rem auto 0; max-width: 34rem; font-size: 13px; line-height: 1.8; letter-spacing: .04em; color: var(--muted); }
+    .rl-tabs { display: flex; gap: .5rem; overflow-x: auto; padding: 1.6rem 1.5rem .4rem; justify-content: safe center; }
+    .rl-tab {
+      flex: none; padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer; font-family: inherit; white-space: nowrap;
+      font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border-strong); transition: all .2s ease;
+    }
+    .rl-tab:hover { color: var(--text); border-color: var(--text); }
+    .rl-tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .rl-tab:focus-visible, .rl-card:focus-visible, .sh-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .rl-rail { position: relative; margin-top: 1rem; }
+    .rl-scroll { overflow-x: auto; padding: 0 1.5rem 1.2rem; -webkit-overflow-scrolling: touch; }
+    .rl-items { position: relative; display: flex; gap: 1.1rem; width: max-content; min-width: 100%; padding: 3.3rem 0 0; justify-content: safe center; }
+    .rl-items::before {
+      content: ''; position: absolute; left: -1.5rem; right: -1.5rem; top: 1.05rem; height: 7px; border-radius: 7px;
+      background: linear-gradient(var(--rod-a), var(--rod-b) 62%, var(--rod-a)); box-shadow: 0 6px 12px -4px rgba(60, 40, 30, .28);
+    }
+    .rl-card { position: relative; flex: 0 0 10.2rem; display: block; color: var(--text); text-decoration: none; }
+    .rl-hanger { position: absolute; left: 50%; top: -2.75rem; width: 3.6rem; height: 2.9rem; margin-left: -1.8rem; color: var(--rod-b); transform-origin: 50% 8%; pointer-events: none; }
+    .rl-card:hover .rl-hanger { animation: hangSwing 1.1s ease-in-out 1; }
+    @keyframes hangSwing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } }
+    .rl-photo {
+      position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2);
+      border-radius: 1rem 1rem 1.4rem 1.4rem; box-shadow: var(--shadow); transition: transform .3s ease;
+    }
+    .rl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rl-card:hover .rl-photo { transform: translateY(-3px); }
+    .rl-name { display: block; margin-top: .7rem; font-size: 12px; line-height: 1.35; font-weight: 600; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rl-cat { display: block; margin-top: .25rem; font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); }
+    .rl-go { display: inline-block; margin-top: .45rem; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text); border-bottom: 1px solid var(--border-strong); }
+    .rl-empty { text-align: center; padding: 1.5rem; font-size: 12px; color: var(--faint); }
+    .rl-shelves { max-width: 72rem; margin: 2.2rem auto 0; padding: 0 1.5rem; display: grid; gap: 2.4rem; }
+    .sh-label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+    .sh-label h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--text); }
+    .sh-label span { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); }
+    .sh-row { display: flex; gap: 1rem; overflow-x: auto; padding: .3rem .2rem .9rem; align-items: flex-end; }
+    .sh-item { flex: 0 0 8.4rem; display: block; color: var(--text); text-decoration: none; text-align: center; }
+    .sh-photo { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 1rem; background: var(--surface-2); box-shadow: var(--shadow); transition: transform .3s ease; }
+    .sh-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sh-item:hover .sh-photo { transform: translateY(-4px); }
+    .sh-name { display: -webkit-box; margin-top: .55rem; font-size: 11px; line-height: 1.3; font-weight: 600; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .sh-board {
+      height: 15px; border-radius: 4px 4px 10px 10px; margin-top: -.1rem;
+      background: linear-gradient(var(--shelf-a), var(--shelf-b)); box-shadow: 0 14px 20px -10px rgba(70, 40, 30, .35);
+    }
+    @media (prefers-reduced-motion: reduce) { .rl-card:hover .rl-hanger { animation: none; } }
+
+
     /* ============ TRENDING NOW STRIP ============ */
     .tn { margin-top: 2.4rem; }
     .tn .eyebrow { margin-bottom: .9rem; }
@@ -881,6 +936,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-10">
+        <a href="#rail" class="navlink text-[11px] font-semibold uppercase tracking-[0.2em]">The Rail</a>
         <a href="#feed" class="navlink text-[11px] font-semibold uppercase tracking-[0.2em]">Curated Feed</a>
         <a href="#vibes" class="navlink text-[11px] font-semibold uppercase tracking-[0.2em]">Shop by Vibe</a>
         <a href="#about" class="navlink text-[11px] font-semibold uppercase tracking-[0.2em]">About</a>
@@ -928,6 +984,20 @@
       </div>
       <div class="cw-dots" id="cw-dots" aria-hidden="true"></div>
       <p class="cw-hint">Swipe through, then tap a look to shop every piece</p>
+    </section>
+
+    <!-- THE RAIL + SHELVES: every piece, hung and shelved by type -->
+    <section id="rail" class="rl anchor" aria-label="The rail and the shelves">
+      <div class="rl-head">
+        <p class="eyebrow">Shop by piece</p>
+        <h2 class="serif-title">The <em>rail</em> &amp; the <em>shelves</em></h2>
+        <p class="rl-sub">Every best seller from our looks, hung and shelved by type. Tap anything to see it on Amazon.</p>
+      </div>
+      <div class="rl-tabs no-scrollbar" id="rl-tabs" role="group" aria-label="Clothing rail categories"></div>
+      <div class="rl-rail"><div class="rl-scroll no-scrollbar" id="rl-scroll"><div class="rl-items" id="rl-items"></div></div></div>
+      <p class="rl-empty is-gone" id="rl-empty">Nothing on the rail for this filter yet.</p>
+      <div class="rl-shelves" id="rl-shelves"></div>
+      <p class="cw-hint">Photos are mood images, not the exact items. Check colors, sizes and price on Amazon.</p>
     </section>
 
     <!-- THEME SWITCHER -->
@@ -4322,6 +4392,9 @@
 
         var cwSec = $('catwalk');
         if (cwSec) { cwSec.classList.toggle('is-gone', inVibe || searching || !onAll); }
+        var rlSec = $('rail');
+        if (rlSec) { rlSec.classList.toggle('is-gone', inVibe || searching || !onAll); }
+        if (typeof railRefresh === 'function') { railRefresh(); }
         if (typeof cwRefresh === 'function') { cwRefresh(); }
         detail.classList.toggle('is-gone', !inVibe);
         if (!inVibe) { detail.textContent = ''; }
@@ -4822,6 +4895,107 @@
         if (!n) { $('tn').style.display = 'none'; return; }
         eb.textContent = 'Trending now \u00b7 ' + SEASON.label;
       })();
+
+      /* ---------- THE RAIL + SHELVES ----------
+         Keys come from the product map P. Add a key to a list to hang or shelve it; a shelf with no items hides itself.
+         womenOnly pieces are hidden when the visitor picks "Men's". */
+      var RAIL_CATS = [
+        { id: 'dresses', name: 'Dresses', keys: ['oneshoulder', 'bodycon', 'gracekarin', 'pleated', 'prettygarden', 'xmasdress', 'xglitter'], women: true },
+        { id: 'tops', name: 'Tops & tees', keys: ['tee', 'linen', 'fitted', 'corset', 'xcami'] },
+        { id: 'hoodies', name: 'Hoodies & sweatshirts', keys: ['hoodie', 'crewneck'] },
+        { id: 'sweaters', name: 'Sweaters & cardigans', keys: ['cardigan', 'xcardi', 'cordpull', 'bell', 'xturtle'] },
+        { id: 'jackets', name: 'Jackets & coats', keys: ['leather', 'bomber', 'anorak', 'rain', 'xvjacket', 'xcoat'] },
+        { id: 'pants', name: 'Pants & jeans', keys: ['cargos', 'cordpants', 'wide', 'relaxed', 'xwidepants'] },
+        { id: 'skirts', name: 'Skirts', keys: ['lowrise', 'lace', 'tennisskirt', 'xlskirt'], women: true },
+        { id: 'sets', name: 'Sets & loungewear', keys: ['lounge', 'xlounge', 'xrobe'] }
+      ];
+      var SHELVES = [
+        { name: 'Bags & travel', keys: ['tote', 'tbpack', 'duffel', 'luggage', 'xsatinbag', 'xrhclutch', 'xshoulder', 'makeupbag'] },
+        { name: 'Shoes & socks', keys: ['oxfords', 'golf', 'combat', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xslippers', 'crewsocks', 'xsocks', 'xtights'] },
+        { name: 'Jewelry', keys: ['pendant', 'tennis', 'stack', 'infinity', 'studs6', 'goldstuds', 'pavoiband', 'ringstack12', 'xpearls', 'xlayernecklace', 'xdrop'] },
+        { name: 'Hats, scarves & belts', keys: ['snapback', 'cap', 'watchcap', 'winter', 'xbeanie', 'xtgloves', 'tassel', 'headscarf', 'clips', 'xbobby', 'belts', 'stretch'] },
+        { name: 'Skincare & beauty', keys: ['lotion', 'eyepatch', 'scrub', 'shampoo', 'towels', 'tangle', 'dae', 'mirror', 'trimmer', 'curl1', 'curl2'] },
+        { name: 'Tech & gadgets', keys: ['charger', 'ouraring', 'picturelight', 'fountain'] },
+        { name: 'Cozy & home', keys: ['xthrow', 'whiteblanket', 'furblanket', 'fleeceblanket', 'xcandles', 'xmugs', 'saltlamp', 'candlewarmer', 'candletray', 'incense', 'vaseset', 'flowervase', 'vines', 'pillowcase'] }
+      ];
+      var RAIL_WOMEN = ['corset', 'xcami', 'bell', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xsatinbag', 'xrhclutch', 'xshoulder', 'xtights', 'xbobby', 'clips', 'headscarf', 'makeupbag', 'xdrop', 'xpearls', 'xlayernecklace', 'xvjacket', 'xrobe', 'xlounge'];
+      var railActive = 'all', railCards = [], shelfItems = [];
+      function railGender(key, cat) { return (cat && cat.women) || RAIL_WOMEN.indexOf(key) > -1 ? 'women' : 'all'; }
+      var HANGER = '<svg class="rl-hanger" viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14V10a5 5 0 1 0-5-5"/><path d="M30 14 4 36c-2 1.6-1 5 2 5h48c3 0 4-3.400 2-5z"/></svg>';
+      (function () {
+        var tabs = $('rl-tabs'), items = $('rl-items'), shelves = $('rl-shelves');
+        if (!tabs) { return; }
+        function tab(id, label) {
+          var b = el('button', 'rl-tab', label);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', id === railActive ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            railActive = id;
+            Array.prototype.forEach.call(tabs.children, function (t) { t.setAttribute('aria-pressed', t === b ? 'true' : 'false'); });
+            railRefresh();
+            $('rl-scroll').scrollLeft = 0;
+          });
+          tabs.appendChild(b);
+        }
+        tab('all', 'All');
+        RAIL_CATS.forEach(function (c) {
+          c.keys = c.keys.filter(function (k) { return P[k]; });
+          if (c.keys.length) { tab(c.id, c.name); }
+        });
+        RAIL_CATS.forEach(function (c) {
+          c.keys.forEach(function (k) {
+            var p = P[k];
+            var a = el('a', 'rl-card');
+            a.href = p.l; a.target = '_blank'; a.rel = 'sponsored noopener';
+            a.setAttribute('aria-label', p.n + ' on Amazon');
+            a.insertAdjacentHTML('beforeend', HANGER);
+            var ph = el('span', 'rl-photo');
+            ph.appendChild(photo(p, '', p.n));
+            a.appendChild(ph);
+            a.appendChild(el('span', 'rl-name', p.n));
+            a.appendChild(el('span', 'rl-cat', c.name));
+            a.appendChild(el('span', 'rl-go', 'Shop \u2197'));
+            items.appendChild(a);
+            railCards.push({ el: a, cat: c.id, g: railGender(k, c) });
+          });
+        });
+        SHELVES.forEach(function (sh) {
+          var ks = sh.keys.filter(function (k) { return P[k]; });
+          if (!ks.length) { return; }
+          var box = el('div', 'sh');
+          var lab = el('div', 'sh-label');
+          lab.appendChild(el('h3', '', sh.name));
+          lab.appendChild(el('span', '', plural(ks.length, 'piece')));
+          box.appendChild(lab);
+          var row = el('div', 'sh-row no-scrollbar');
+          ks.forEach(function (k) {
+            var p = P[k];
+            var a = el('a', 'sh-item');
+            a.href = p.l; a.target = '_blank'; a.rel = 'sponsored noopener';
+            a.setAttribute('aria-label', p.n + ' on Amazon');
+            var ph = el('span', 'sh-photo');
+            ph.appendChild(photo(p, '', p.n));
+            a.appendChild(ph);
+            a.appendChild(el('span', 'sh-name', p.n));
+            row.appendChild(a);
+            shelfItems.push({ el: a, g: railGender(k, null) });
+          });
+          box.appendChild(row);
+          box.appendChild(el('div', 'sh-board'));
+          shelves.appendChild(box);
+        });
+      })();
+      function railRefresh() {
+        var shown = 0;
+        railCards.forEach(function (c) {
+          var ok = (railActive === 'all' || c.cat === railActive) && fits(c.g);
+          c.el.classList.toggle('is-gone', !ok);
+          if (ok) { shown++; }
+        });
+        shelfItems.forEach(function (c) { c.el.classList.toggle('is-gone', !fits(c.g)); });
+        var em = $('rl-empty');
+        if (em) { em.classList.toggle('is-gone', shown > 0); }
+      }
 
       /* ---------- CATWALK ---------- */
       var cwTrack = $('cw-track'), cwWord = $('cw-word'), cwDots = $('cw-dots'), cwEyebrow = $('cw-eyebrow');
