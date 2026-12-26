@@ -804,6 +804,11 @@
       background: linear-gradient(var(--shelf-a), var(--shelf-b)); box-shadow: 0 14px 20px -10px rgba(70, 40, 30, .35);
     }
     @media (prefers-reduced-motion: reduce) { .rl-card:hover .rl-hanger { animation: none; } }
+    .rl-photo.is-cut { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+    .rl-photo.is-cut img { object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 14px 12px rgba(60, 40, 30, .22)); }
+    .sh-photo.is-cut { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+    .sh-photo.is-cut img { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 8px rgba(60, 40, 30, .25)); }
+
 
 
     /* ============ TRENDING NOW STRIP ============ */
@@ -997,7 +1002,7 @@
       <div class="rl-rail"><div class="rl-scroll no-scrollbar" id="rl-scroll"><div class="rl-items" id="rl-items"></div></div></div>
       <p class="rl-empty is-gone" id="rl-empty">Nothing on the rail for this filter yet.</p>
       <div class="rl-shelves" id="rl-shelves"></div>
-      <p class="cw-hint">Photos are mood images, not the exact items. Check colors, sizes and price on Amazon.</p>
+      <p class="cw-hint">Pictures here are AI-generated illustrations and mood images, not the exact items. Check colors, sizes and price on Amazon.</p>
     </section>
 
     <!-- THEME SWITCHER -->
@@ -4922,6 +4927,20 @@
       var railActive = 'all', railCards = [], shelfItems = [];
       function railGender(key, cat) { return (cat && cat.women) || RAIL_WOMEN.indexOf(key) > -1 ? 'women' : 'all'; }
       var HANGER = '<svg class="rl-hanger" viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14V10a5 5 0 1 0-5-5"/><path d="M30 14 4 36c-2 1.6-1 5 2 5h48c3 0 4-3.400 2-5z"/></svg>';
+      /* Product cut-out: images/products/<key>.png (AI-generated, background removed). Falls back to the mood photo. */
+      function cutout(k, p, box) {
+        var im = document.createElement('img');
+        im.alt = p.n;
+        im.loading = 'lazy';
+        im.decoding = 'async';
+        im.addEventListener('load', function () { box.classList.add('is-cut'); });
+        im.addEventListener('error', function () {
+          im.remove();
+          box.appendChild(photo(p, '', p.n));
+        });
+        im.src = 'images/products/' + k + '.png';
+        return im;
+      }
       (function () {
         var tabs = $('rl-tabs'), items = $('rl-items'), shelves = $('rl-shelves');
         if (!tabs) { return; }
@@ -4950,7 +4969,7 @@
             a.setAttribute('aria-label', p.n + ' on Amazon');
             a.insertAdjacentHTML('beforeend', HANGER);
             var ph = el('span', 'rl-photo');
-            ph.appendChild(photo(p, '', p.n));
+            ph.appendChild(cutout(k, p, ph));
             a.appendChild(ph);
             a.appendChild(el('span', 'rl-name', p.n));
             a.appendChild(el('span', 'rl-cat', c.name));
@@ -4974,7 +4993,7 @@
             a.href = p.l; a.target = '_blank'; a.rel = 'sponsored noopener';
             a.setAttribute('aria-label', p.n + ' on Amazon');
             var ph = el('span', 'sh-photo');
-            ph.appendChild(photo(p, '', p.n));
+            ph.appendChild(cutout(k, p, ph));
             a.appendChild(ph);
             a.appendChild(el('span', 'sh-name', p.n));
             row.appendChild(a);
