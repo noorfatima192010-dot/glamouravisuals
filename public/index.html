@@ -804,6 +804,10 @@
       background: linear-gradient(var(--shelf-a), var(--shelf-b)); box-shadow: 0 14px 20px -10px rgba(70, 40, 30, .35);
     }
     @media (prefers-reduced-motion: reduce) { .rl-card:hover .rl-hanger { animation: none; } }
+    .gf-groups { max-width: 72rem; margin: 2rem auto 0; padding: 0 1.5rem; display: grid; gap: 2.2rem; }
+    .gf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 1.4rem 1rem; }
+    .gf-grid .sh-item { flex: none; min-width: 0; }
+    .gf-grid .sh-go { display: inline-block; margin-top: .3rem; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--border-strong); }
     .rl-photo.is-cut { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
     .rl-photo.is-cut img { object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 14px 12px rgba(60, 40, 30, .22)); }
     .sh-photo.is-cut { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
@@ -989,6 +993,17 @@
       </div>
       <div class="cw-dots" id="cw-dots" aria-hidden="true"></div>
       <p class="cw-hint">Swipe through, then tap a look to shop every piece</p>
+    </section>
+
+    <!-- VALENTINE'S GIFTS FOR HER -->
+    <section id="gifts" class="rl gf anchor is-gone" aria-label="Valentine's gifts for her">
+      <div class="rl-head">
+        <p class="eyebrow">Valentine&rsquo;s gifts</p>
+        <h2 class="serif-title">Gifts for <em>her</em></h2>
+        <p class="rl-sub">Small, budget-friendly gift ideas for Valentine&rsquo;s Day. Check the delivery date on Amazon before you order.</p>
+      </div>
+      <div class="gf-groups" id="gf-groups"></div>
+      <p class="cw-hint">Pictures here are AI-generated illustrations, not the exact items. As an Amazon Associate we earn from qualifying purchases.</p>
     </section>
 
     <!-- THE RAIL + SHELVES: every piece, hung and shelved by type -->
@@ -4440,6 +4455,8 @@
         if (cwSec) { cwSec.classList.toggle('is-gone', inVibe || searching || !onAll); }
         var rlSec = $('rail');
         if (rlSec) { rlSec.classList.toggle('is-gone', inVibe || searching || !onAll); }
+        var gfSec = $('gifts');
+        if (gfSec) { gfSec.classList.toggle('is-gone', !giftOn || inVibe || searching || !onAll || !fits('women')); }
         if (typeof railRefresh === 'function') { railRefresh(); }
         if (typeof cwRefresh === 'function') { cwRefresh(); }
         detail.classList.toggle('is-gone', !inVibe);
@@ -5049,6 +5066,43 @@
           box.appendChild(row);
           box.appendChild(el('div', 'sh-board'));
           shelves.appendChild(box);
+        });
+      })();
+      var GIFT_GROUPS = [
+        { name: 'Little gifts', keys: ['vlipbalm', 'vheartpearl', 'vcrystalrings', 'vlayered', 'xcandles', 'vpetals'] },
+        { name: 'Cozy gifts', keys: ['vslippers', 'vpajamas', 'vsherparobe', 'vredthrow', 'pillowcase', 'saltlamp'] }
+      ];
+      var giftOn = (function () {
+        var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+        return (m === 12 && day >= 26) || m === 1 || (m === 2 && day <= 14);
+      })();
+      (function () {
+        var wrap = $('gf-groups');
+        if (!wrap) { return; }
+        GIFT_GROUPS.forEach(function (g) {
+          var ks = g.keys.filter(function (k) { return P[k]; });
+          if (!ks.length) { return; }
+          var box = el('div', 'sh');
+          var lab = el('div', 'sh-label');
+          lab.appendChild(el('h3', '', g.name));
+          lab.appendChild(el('span', '', plural(ks.length, 'idea')));
+          box.appendChild(lab);
+          var grid = el('div', 'gf-grid');
+          ks.forEach(function (k) {
+            var p = P[k];
+            var a = el('a', 'sh-item');
+            a.href = p.l; a.target = '_blank'; a.rel = 'sponsored noopener';
+            a.setAttribute('aria-label', p.n + ' on Amazon');
+            var ph = el('span', 'sh-photo');
+            ph.appendChild(cutout(k, p, ph));
+            a.appendChild(ph);
+            a.appendChild(el('span', 'sh-name', p.n));
+            a.appendChild(el('span', 'sh-go', 'Shop \u2197'));
+            grid.appendChild(a);
+          });
+          box.appendChild(grid);
+          box.appendChild(el('div', 'sh-board'));
+          wrap.appendChild(box);
         });
       })();
       function railRefresh() {
