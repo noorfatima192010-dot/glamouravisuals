@@ -3923,6 +3923,11 @@
         vlariat: { n: 'Gold Lariat Long Drop Necklace', l: A('B08TyhICR'), i: M(46), ai: true, cx: 0.5, cy: 0.4, zoom: 3.4 },
         vfleecetights: { n: 'JIZ Fleece-Lined Sheer Tights', l: A('B0hREuxkb'), i: M(46), ai: true, cx: 0.49, cy: 0.86, zoom: 2.8 },
         vhobo46: { n: 'KKXIU Hobo Shoulder Bag, Everyday', l: A('B00ZfmUSq'), i: M(46), ai: true, cx: 0.38, cy: 0.46, zoom: 3 },
+        vblazer: { n: 'Mina Houndstooth Plaid Blazer', l: A('B0cfLHL0A'), i: M(47), ai: true, cx: 0.45, cy: 0.47, zoom: 2.6 },
+        vpleatmini: { n: 'Women’s Pleated Mini Skirt', l: A('B01Ov6Jbe'), i: M(47), ai: true, cx: 0.51, cy: 0.58, zoom: 3 },
+        vbodysuit: { n: 'MANGOPOP Mock-Neck Bodysuit', l: A('B08CTnR1J'), i: M(47), ai: true, cx: 0.48, cy: 0.285, zoom: 3.4 },
+        vloafer: { n: 'Guess Women’s Almost Loafer', l: A('B0dx9gkyk'), i: M(47), ai: true, cx: 0.4, cy: 0.925, zoom: 3.2 },
+        vlaptoptote: { n: 'LOVEVOOK Leather Laptop Tote Bag', l: A('B0941MrGx'), i: M(47), ai: true, cx: 0.6, cy: 0.42, zoom: 3 },
         vcover: { n: 'Valentine\u2019s & Going Out', l: A('B03v9blYU'), i: M(42), cx: .5, cy: .5 }
       };
 
@@ -3999,7 +4004,8 @@
             { name: 'Galentine\u2019s Brunch', who: 'Her', items: [['vbolero', 'The Cardigan'], ['vdokotoo', 'The Jeans'], ['vheartpearl', 'The Earrings'], ['vhobo', 'The Bag'], ['vlipbalm', 'The Lip']] },
             { name: 'Cozy Valentine\u2019s at Home', who: 'Her', items: [['vpajamas', 'The Set'], ['vsherparobe', 'The Robe'], ['vslippers', 'The Slippers'], ['vredthrow', 'The Throw'], ['vpetals', 'The Romance']] },
             { name: 'Extradressed Going-Out', who: 'Her', items: [['vsequintop', 'The Top'], ['vsequinskirt', 'The Skirt'], ['vkitten45', 'The Heels'], ['vbeadclutch', 'The Clutch'], ['vcrystalrings', 'The Rings']] },
-            { name: 'Extradressed Day Look', who: 'Her', items: [['vcroptop', 'The Top'], ['vsatinskirt46', 'The Skirt'], ['vlayered46', 'The Necklaces'], ['vlariat', 'The Lariat'], ['vfleecetights', 'The Tights'], ['vhobo46', 'The Bag']] }
+            { name: 'Extradressed Day Look', who: 'Her', items: [['vcroptop', 'The Top'], ['vsatinskirt46', 'The Skirt'], ['vlayered46', 'The Necklaces'], ['vlariat', 'The Lariat'], ['vfleecetights', 'The Tights'], ['vhobo46', 'The Bag']] },
+            { name: 'Plaidstruck Office', who: 'Her', items: [['vblazer', 'The Blazer'], ['vbodysuit', 'The Bodysuit'], ['vpleatmini', 'The Skirt'], ['vloafer', 'The Loafers'], ['vlaptoptote', 'The Tote']] }
           ] }
       ];
 
@@ -4536,7 +4542,8 @@
         43: { vbolero: [.49, .34], vdokotoo: [.49, .68], vheartpearl: [.565, .215], vhobo: [.63, .46], vlipbalm: [.49, .165] },
         44: { vpajamas: [.5, .45], vsherparobe: [.33, .57], vslippers: [.39, .93], vredthrow: [.13, .54], vpetals: [.72, .88] },
         45: { vsequintop: [.525, .33], vsequinskirt: [.49, .51], vkitten45: [.39, .92], vbeadclutch: [.61, .665], vcrystalrings: [.6, .57] },
-        46: { vcroptop: [.4, .36], vsatinskirt46: [.49, .625], vlayered46: [.52, .28], vlariat: [.5, .4], vfleecetights: [.49, .86], vhobo46: [.38, .46] }
+        46: { vcroptop: [.4, .36], vsatinskirt46: [.49, .625], vlayered46: [.52, .28], vlariat: [.5, .4], vfleecetights: [.49, .86], vhobo46: [.38, .46] },
+        47: { vblazer: [.41, .5], vbodysuit: [.48, .315], vpleatmini: [.51, .58], vloafer: [.4, .925], vlaptoptote: [.6, .42] }
       };
       function pinSpots(look) {
         var fix = PIN_FIX[look.n];
@@ -4898,7 +4905,7 @@
           lead: ['New Year\u2019s Eve Sparkle', 'Valentine\u2019s Date Night', 'Extradressed Going-Out', 'Cozy Winter Night In', 'Christmas Dinner', 'Winter Date Night', 'Gift-Ready Cozy Set'] },
         { from: '01-05', to: '02-14', label: 'Valentine\u2019s season',
           chips: [['Valentine\u2019s Date Night'], ['Galentine\u2019s Brunch'], ['Cozy Valentine\u2019s at Home'], ['Extradressed Going-Out', 'Going-out glam']],
-          lead: ['Valentine\u2019s Date Night', 'Galentine\u2019s Brunch', 'Cozy Valentine\u2019s at Home', 'Extradressed Going-Out', 'Extradressed Day Look', 'Winter Date Night', 'Formal Evening'] },
+          lead: ['Valentine\u2019s Date Night', 'Galentine\u2019s Brunch', 'Cozy Valentine\u2019s at Home', 'Extradressed Going-Out', 'Extradressed Day Look', 'Plaidstruck Office', 'Winter Date Night', 'Formal Evening'] },
         { from: '02-15', to: '03-31', label: 'Spring trips & brunch',
           chips: [['Beach Break'], ['Weekend Away'], ['Court Classic'], ['Golden Hour']],
           lead: ['Beach Break', 'Weekend Away', 'Court Classic', 'Golden Hour', 'Airport Ready', 'Wedding Guest'] }
@@ -4946,24 +4953,24 @@
          womenOnly pieces are hidden when the visitor picks "Men's". */
       var RAIL_CATS = [
         { id: 'dresses', name: 'Dresses', keys: ['oneshoulder', 'bodycon', 'gracekarin', 'pleated', 'prettygarden', 'xmasdress', 'xglitter'], women: true },
-        { id: 'tops', name: 'Tops & tees', keys: ['tee', 'linen', 'fitted', 'corset', 'xcami', 'vcami', 'vcroptop', 'vsequintop'] },
+        { id: 'tops', name: 'Tops & tees', keys: ['tee', 'linen', 'fitted', 'corset', 'xcami', 'vcami', 'vcroptop', 'vsequintop', 'vbodysuit'] },
         { id: 'hoodies', name: 'Hoodies & sweatshirts', keys: ['hoodie', 'crewneck'] },
         { id: 'sweaters', name: 'Sweaters & cardigans', keys: ['cardigan', 'xcardi', 'cordpull', 'bell', 'xturtle', 'vbolero'] },
-        { id: 'jackets', name: 'Jackets & coats', keys: ['leather', 'bomber', 'anorak', 'rain', 'xvjacket', 'xcoat'] },
+        { id: 'jackets', name: 'Jackets & coats', keys: ['leather', 'bomber', 'anorak', 'rain', 'xvjacket', 'xcoat', 'vblazer'] },
         { id: 'pants', name: 'Pants & jeans', keys: ['cargos', 'cordpants', 'wide', 'relaxed', 'xwidepants', 'vdokotoo'] },
-        { id: 'skirts', name: 'Skirts', keys: ['lowrise', 'lace', 'tennisskirt', 'xlskirt', 'vredskirt', 'vsatinskirt46', 'vsequinskirt'], women: true },
+        { id: 'skirts', name: 'Skirts', keys: ['lowrise', 'lace', 'tennisskirt', 'xlskirt', 'vredskirt', 'vsatinskirt46', 'vsequinskirt', 'vpleatmini'], women: true },
         { id: 'sets', name: 'Sets & loungewear', keys: ['lounge', 'xlounge', 'xrobe', 'vpajamas', 'vsherparobe'] }
       ];
       var SHELVES = [
-        { name: 'Bags & travel', keys: ['tote', 'tbpack', 'duffel', 'luggage', 'xsatinbag', 'xrhclutch', 'xshoulder', 'makeupbag', 'vhobo', 'vbeadclutch'] },
-        { name: 'Shoes & socks', keys: ['oxfords', 'golf', 'combat', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xslippers', 'crewsocks', 'xsocks', 'xtights', 'vkitten42', 'vfleecetights'] },
+        { name: 'Bags & travel', keys: ['tote', 'tbpack', 'duffel', 'luggage', 'xsatinbag', 'xrhclutch', 'xshoulder', 'makeupbag', 'vhobo', 'vbeadclutch', 'vlaptoptote'] },
+        { name: 'Shoes & socks', keys: ['oxfords', 'golf', 'combat', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xslippers', 'crewsocks', 'xsocks', 'xtights', 'vkitten42', 'vfleecetights', 'vloafer'] },
         { name: 'Jewelry', keys: ['pendant', 'tennis', 'stack', 'infinity', 'studs6', 'goldstuds', 'pavoiband', 'ringstack12', 'xpearls', 'xlayernecklace', 'xdrop', 'vlayered', 'vlariat', 'vheartpearl', 'vcrystalrings'] },
         { name: 'Hats, scarves & belts', keys: ['snapback', 'cap', 'watchcap', 'winter', 'xbeanie', 'xtgloves', 'tassel', 'headscarf', 'clips', 'xbobby', 'belts', 'stretch'] },
         { name: 'Skincare & beauty', keys: ['lotion', 'eyepatch', 'scrub', 'shampoo', 'towels', 'tangle', 'dae', 'mirror', 'trimmer', 'curl1', 'curl2', 'vlipbalm'] },
         { name: 'Tech & gadgets', keys: ['charger', 'ouraring', 'picturelight', 'fountain'] },
         { name: 'Cozy & home', keys: ['xthrow', 'whiteblanket', 'furblanket', 'fleeceblanket', 'xcandles', 'xmugs', 'saltlamp', 'candlewarmer', 'candletray', 'incense', 'vaseset', 'flowervase', 'vines', 'pillowcase', 'vredthrow', 'vpetals'] }
       ];
-      var RAIL_WOMEN = ['corset', 'xcami', 'bell', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xsatinbag', 'xrhclutch', 'xshoulder', 'xtights', 'xbobby', 'clips', 'headscarf', 'makeupbag', 'xdrop', 'xpearls', 'xlayernecklace', 'xvjacket', 'xrobe', 'xlounge', 'vcami', 'vcroptop', 'vsequintop', 'vbolero', 'vredskirt', 'vsatinskirt46', 'vsequinskirt', 'vpajamas', 'vsherparobe', 'vhobo', 'vbeadclutch', 'vkitten42', 'vfleecetights', 'vlayered', 'vlariat', 'vheartpearl', 'vcrystalrings', 'vlipbalm', 'vredthrow', 'vpetals'];
+      var RAIL_WOMEN = ['vblazer', 'vbodysuit', 'vpleatmini', 'vloafer', 'vlaptoptote', 'corset', 'xcami', 'bell', 'xbooties', 'xkitten', 'xankle', 'xkneeboots', 'xsatinbag', 'xrhclutch', 'xshoulder', 'xtights', 'xbobby', 'clips', 'headscarf', 'makeupbag', 'xdrop', 'xpearls', 'xlayernecklace', 'xvjacket', 'xrobe', 'xlounge', 'vcami', 'vcroptop', 'vsequintop', 'vbolero', 'vredskirt', 'vsatinskirt46', 'vsequinskirt', 'vpajamas', 'vsherparobe', 'vhobo', 'vbeadclutch', 'vkitten42', 'vfleecetights', 'vlayered', 'vlariat', 'vheartpearl', 'vcrystalrings', 'vlipbalm', 'vredthrow', 'vpetals'];
       var railActive = 'all', railCards = [], shelfItems = [];
       function railGender(key, cat) { return (cat && cat.women) || RAIL_WOMEN.indexOf(key) > -1 ? 'women' : 'all'; }
       var HANGER = '<svg class="rl-hanger" viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14V10a5 5 0 1 0-5-5"/><path d="M30 14 4 36c-2 1.6-1 5 2 5h48c3 0 4-3.400 2-5z"/></svg>';
